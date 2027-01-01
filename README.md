@@ -63,12 +63,23 @@ python scripts/build_workbook.py
 ```
 
 
-## Local setup
+## Local setup (Python)
 
 ```powershell
 Copy-Item .env.example .env   # fill GITHUB_TOKEN with a least-privilege fine-grained PAT
-npm install
-npx hardhat test
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+The Solidity contract (`contracts/TallyDimeToken.sol`) compiles with `solc 0.8.24` via `py-solc-x` and is tested with `pytest` + `eth-tester` (PyEVM). OpenZeppelin ERC-20 sources are vendored under `contracts/openzeppelin/` (MIT, v5.1.0) for reproducible, node-free builds.
+
+Deploy (real on-chain tx only when you run it explicitly):
+
+```powershell
+# set DEPLOYER_PRIVATE_KEY and TREASURY_ADDRESS in .env
+python scripts/deploy.py --network bscTestnet
 ```
 
 Never commit `.env`. Secrets are ignored by `.gitignore`.

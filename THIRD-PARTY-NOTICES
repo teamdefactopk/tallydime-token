@@ -2,3 +2,10 @@
 
 This file lists third-party software, libraries, fonts, and icons bundled with this project.
 Generated from the CycloneDX SBOM per `SEC-SUP-02` and `SEC-SUP-08`.
+
+## OpenZeppelin Contracts (vendored subset)
+- Source: https://github.com/OpenZeppelin/openzeppelin-contracts
+- Version: v5.1.0
+- License: MIT
+- Files: contracts/openzeppelin/token/ERC20/ERC20.sol, IERC20.sol, extensions/IERC20Metadata.sol, utils/Context.sol, interfaces/draft-IERC6093.sol
+- Notice: Copyright (c) OpenZeppelin. Used under the MIT License; original SPDX/license headers retained in vendored files.

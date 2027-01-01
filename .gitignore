@@ -10,7 +10,10 @@
 # Dependencies
 node_modules/
 .venv/
+venv/
 vendor/
+__pycache__/
+*.pyc
 .pytest_cache/
 
 # Build artifacts

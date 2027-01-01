@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tallydime-token"
+version = "0.1.0"
+description = "TallyDime (TLDIME) - Sharia-conscious utility and payment credit on BNB Smart Chain"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "py-solc-x>=2.0.4,<3",
+  "web3>=7.0.0,<8",
+  "eth-tester[py-evm]>=0.12.0b1,<1",
+  "pytest>=8.0,<10",
+  "python-dotenv>=1.0,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
