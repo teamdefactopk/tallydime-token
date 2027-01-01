@@ -57,9 +57,10 @@ rows = [
     ("ID-05", "Legal status", "NOT legal tender, NOT deposit, NOT fiat, NOT investment", "Compliance control; displayed in all materials", "Legal", "Open"),
     ("ID-06", "Repo visibility", "Public (teamdefactopk/tallydime-token)", "User approved 2027-01-01", "Owner", "Approved"),
     ("ID-07", "GitHub auth", "Existing user-managed fine-grained PAT in gitignored .env", "User approved; user adds repos/permissions on PAT", "Owner", "Approved"),
-    ("ID-08", "Connected repos", "commons, Switch, master-standard-kit, qaasid", "Wired integration documented in docs/integration.md", "Tech", "Approved"),
+    ("ID-08", "Connected repos", "commons, Switch, master-standard-kit, qaasid, switchnode, switchos", "Wired integration documented in docs/integration.md and repos.json", "Tech", "Approved"),
     ("ID-09", "Name rejected: Mizen", "Hard conflict: EU halal neobank (mizen.eu) + MIZEN Ethereum token", "Same-sector brand/token collision; do not use", "Owner", "Rejected"),
     ("ID-10", "Exchange listing", "Separate, non-guaranteed; official channels only", "BNB Chain deployment does not imply Binance listing", "Owner", "Not started"),
+    ("ID-11", "Exception EXC-001", "Pre-mainnet blockers exception recorded by Tauseef Ahmed (2027-01-01)", "docs/approvals/EXC-001-mainnet-blockers.md; design/documentation only, NOT mainnet approval", "Tauseef Ahmed", "Logged"),
 ]
 for r, row in enumerate(rows, 4):
     body(ws, r, row, input_cols=(6,))
@@ -75,6 +76,8 @@ repos = [
     ("teamdefactopk/Switch", "Private", "CC_PRJ_CRYPTO\\Switch", "Payment/routing app consuming TallyDime credits", "Wired (settlement spec)", "Connected"),
     ("teamdefactopk/master-standard-kit", "Private", "CC_PRJ_CRYPTO\\master-standard-kit", "Standard v2026.10 FINAL; bootstrap applied", "Wired (enforced)", "Connected"),
     ("teamdefactopk/qaasid", "Private", "CC_PRJ_CRYPTO\\qaasid", "Design phase G0-G12; no production code before G12", "Cloned / gate-aligned", "Connected"),
+    ("teamdefactopk/switchnode", "Private", "CC_PRJ_CRYPTO\\switchnode", "Owned authenticated node appliance / local ecosystem runtime; digital-currency module candidate (pre-G12)", "Wired (module spec)", "Connected"),
+    ("teamdefactopk/switchos", "Private", "CC_PRJ_CRYPTO\\switchos", "Signed Linux appliance OS image hosting switchnode; released independently (empty at connection)", "Wired (host target)", "Connected"),
 ]
 for r, row in enumerate(repos, 4):
     body(ws, r, row, input_cols=(6,))
@@ -203,11 +206,12 @@ sp = [
     ("MKT-01", "Market", "01-Top-10-Competitor-Gap-Analysis.xlsx", "Confirm positioning and lure-in messaging", "Owner", "", "G10", "Draft in Competitor_Gap_Top10", "In Review"),
     ("LNC-01", "Launch", "01-Launch-Readiness-Checklist.xlsx", "Sign off launch gate after legal, Sharia, and audit approvals", "Owner", "", "G12", "", "Blocked"),
     ("LNC-02", "Launch", "02-Exchange-Listing-Factsheet.docx", "Confirm no listing claims in communications", "Owner", "", "G12", "Non-guaranteed disclaimer included", "Closed"),
+    ("GOV-03", "Governance", "EXC-001-mainnet-blockers.md", "Record exception by Tauseef Ahmed for pre-mainnet blockers (design work only)", "Tauseef Ahmed", "2027-01-01", "G0", "Logged in Exceptions sheet; does not authorize mainnet", "Logged"),
 ]
 for r, row in enumerate(sp, 4):
     body(ws, r, row, input_cols=(8, 9))
-ws["I18"] = '=COUNTIF(I4:I16,"Open")&" open / "&COUNTIF(I4:I16,"Closed")&" closed / "&COUNTIF(I4:I16,"In Review")&" in review"'
-ws["I18"].font = Font(name=FONT, size=10, bold=True)
+ws["I19"] = '=COUNTIF(I4:I17,"Open")&" open / "&COUNTIF(I4:I17,"Closed")&" closed / "&COUNTIF(I4:I17,"In Review")&" in review / "&COUNTIF(I4:I17,"Logged")&" logged"'
+ws["I19"].font = Font(name=FONT, size=10, bold=True)
 
 # 8. Launch_Readiness
 ws = wb.create_sheet("Launch_Readiness")
@@ -230,6 +234,27 @@ ws["C12"].font = Font(name=FONT, size=10, bold=True)
 ws["D12"] = '=COUNTIF(E4:E10,"Done")&" / "&COUNTA(E4:E10)'
 ws["D12"].font = Font(name=FONT, size=10, bold=True)
 
+# 9. Exceptions
+ws = wb.create_sheet("Exceptions")
+setup(ws, "Exception Register - EXC-001 (recorded by Tauseef Ahmed)",
+      ["Exception ID", "Date", "Recorded By", "Blocker", "Owner", "Gate", "Authorized Scope", "Not Authorized", "Review Date", "Response / Status"],
+      [14, 14, 20, 46, 16, 10, 44, 48, 24, 22])
+exceptions = [
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-01 Jurisdictional legal opinion", "Legal", "G3", "Design/documentation only", "Mainnet deploy, user onboarding, compliance claims", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-02 Qualified Sharia board review", "Sharia", "G3", "Design/documentation only", "Mainnet deploy, Sharia/certified claims", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-03 Trademark clearance", "Legal", "G3", "Design/documentation only", "Public launch / brand claims of clearance", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-04 Independent smart-contract audit", "Tech", "G9", "Local/testnet development and tests", "Mainnet deployment", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-05 Treasury multisig (3/5) + timelock", "Tech", "G9", "Design/documentation only", "Treasury funding or production operations", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-06 Verified BscScan source", "Tech", "G9", "Local/testnet verification", "Mainnet launch claims", "Before G12", "Logged"),
+    ("EXC-001", "2027-01-01", "Tauseef Ahmed", "BLK-07 Licensed KYC/AML fiat partner (spot)", "Legal", "G6", "Partner discovery / spec only", "Moving fiat or value, onboarding users/merchants", "Before G12", "Logged"),
+]
+for r, row in enumerate(exceptions, 4):
+    body(ws, r, row, input_cols=(10,))
+ws["B13"] = "Scope note:"
+ws["B13"].font = Font(name=FONT, size=10, bold=True)
+ws["C13"] = "EXC-001 is an owner-requested exception, NOT an approval or waiver of NN rules or external legal/Sharia/audit requirements. See docs/approvals/EXC-001-mainnet-blockers.md."
+ws["C13"].font = BODY_FONT
+
 for sheet in wb.worksheets:
     sheet.sheet_view.showGridLines = True
 
@@ -241,7 +266,7 @@ import re, shutil, zipfile
 cache = {
     "xl/worksheets/sheet4.xml": {"B10": ("n", "1"), "B11": ("str", "OK")},
     "xl/worksheets/sheet5.xml": {"E21": ("n", "15"), "F21": ("str", "0 approved / 15 open")},
-    "xl/worksheets/sheet7.xml": {"I18": ("str", "7 open / 3 closed / 3 in review")},
+    "xl/worksheets/sheet7.xml": {"I19": ("str", "7 open / 3 closed / 3 in review / 1 logged")},
     "xl/worksheets/sheet8.xml": {"D12": ("str", "2 / 7")},
 }
 tmp = OUT + ".tmp"

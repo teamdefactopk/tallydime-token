@@ -37,8 +37,13 @@ Sharia-conscious **utility and payment credit** token for Tauseef Ahmed's apps, 
 | `teamdefactopk/Switch` | `CC_PRJ_CRYPTO/Switch` | Payment/routing application to consume TallyDime credits |
 | `teamdefactopk/master-standard-kit` | `CC_PRJ_CRYPTO/master-standard-kit` | Enforced development, cybersecurity & compliance standard |
 | `teamdefactopk/qaasid` | `CC_PRJ_CRYPTO/qaasid` | Design-phase repo (G0–G12 gate; no production code before G12) |
+| `teamdefactopk/switchnode` | `CC_PRJ_CRYPTO/switchnode` | Owned authenticated node appliance / local ecosystem runtime; digital-currency module candidate (design/pre-G12) |
+| `teamdefactopk/switchos` | `CC_PRJ_CRYPTO/switchos` | Signed Linux appliance OS image hosting `switchnode`; released independently |
 
 See [docs/repo-connections.md](docs/repo-connections.md) and [docs/integration.md](docs/integration.md).
+
+## Exception record
+[EXC-001 — Pre-mainnet blockers](docs/approvals/EXC-001-mainnet-blockers.md) logs the owner-requested exception recorded by **Tauseef Ahmed** (2027-01-01) so design/documentation work can proceed while legal, Sharia, trademark, audit, multisig/timelock, BscScan verification, and licensed fiat partner blockers remain open. It **does not** authorize mainnet deployment or waive any external approval.
 
 ## Documentation
 
@@ -50,7 +55,7 @@ See [docs/repo-connections.md](docs/repo-connections.md) and [docs/integration.m
 - [Master standard files](AGENTS.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md)
 
 ### Excel workbook (generated artifact)
-`TallyDime_Launch_Compliance_Workbook.xlsx` (8 sheets: identity/decisions, repo connections, compliance & Sharia, tokenomics, security checklist, top-10 competitor gap, SharePoint "respond on each" tracker, launch readiness) is a **generated binary**: per `master-standard-kit` REP-04 it is not committed to git. Download it from the repository's [Releases](https://github.com/teamdefactopk/tallydime-token/releases), or regenerate locally:
+`TallyDime_Launch_Compliance_Workbook.xlsx` (9 sheets: identity/decisions, repo connections, compliance & Sharia, tokenomics, security checklist, top-10 competitor gap, SharePoint "respond on each" tracker, launch readiness, exceptions) is a **generated binary**: per `master-standard-kit` REP-04 it is not committed to git. Download it from the repository's [Releases](https://github.com/teamdefactopk/tallydime-token/releases), or regenerate locally:
 
 ```powershell
 python -m pip install openpyxl

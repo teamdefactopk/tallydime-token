@@ -11,6 +11,8 @@
     { "repo": "teamdefactopk/commons", "path": "commons", "role": "shared building blocks; decimal-text money, no interest" },
     { "repo": "teamdefactopk/Switch", "path": "Switch", "role": "payment/routing app consuming TallyDime credits" },
     { "repo": "teamdefactopk/master-standard-kit", "path": "master-standard-kit", "role": "enforced development, security and compliance standard" },
-    { "repo": "teamdefactopk/qaasid", "path": "qaasid", "role": "design phase G0-G12; no production code before G12" }
+    { "repo": "teamdefactopk/qaasid", "path": "qaasid", "role": "design phase G0-G12; no production code before G12" },
+    { "repo": "teamdefactopk/switchnode", "path": "switchnode", "role": "owned authenticated node appliance / local ecosystem runtime; digital-currency module candidate (design/pre-G12)" },
+    { "repo": "teamdefactopk/switchos", "path": "switchos", "role": "signed Linux appliance OS image hosting switchnode; released independently" }
   ]
 }

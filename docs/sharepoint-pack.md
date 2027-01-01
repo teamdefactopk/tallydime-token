@@ -10,6 +10,7 @@ Structure to create in SharePoint (document library + metadata columns), with a 
      00-Name-and-Identity-Approval.docx
      01-Decision-Log.xlsx
      02-Repository-Connections.md
+     EXC-001-mainnet-blockers.md
   01-Legal-and-Sharia/
      01-Legal-Review-Memo.docx
      02-Sharia-Review-Checklist.docx
@@ -65,7 +66,7 @@ For every document row in the Excel tracker, the reviewer fills:
 | `Status` | Open → Responded → Closed |
 
 ## Excel workbook companion
-The master workbook `TallyDime_Launch_Compliance_Workbook.xlsx` in this repository mirrors the above sheets:
+The generated workbook `TallyDime_Launch_Compliance_Workbook.xlsx` (attached to Release `v0.1.0`; regenerated with `scripts/build_workbook.py`) mirrors the above sheets:
 1. `Identity_and_Decisions`
 2. `Repo_Connections`
 3. `Compliance_and_Sharia`
@@ -74,5 +75,6 @@ The master workbook `TallyDime_Launch_Compliance_Workbook.xlsx` in this reposito
 6. `Competitor_Gap_Top10`
 7. `SharePoint_Tracker`
 8. `Launch_Readiness`
+9. `Exceptions` — `EXC-001`, recorded by **Tauseef Ahmed** (2027-01-01)
 
 Each sheet includes a `Response / Status` column so reviewers can respond on each row.
