@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.json.enc
+
+# Dependencies
+node_modules/
+.venv/
+vendor/
+.pytest_cache/
+
+# Build artifacts
+artifacts/
+cache/
+typechain/
+coverage/
+dist/
+build/
+out/
+
+# Generated binaries (REP-04: no binaries in git; publish via Releases)
+docs/*.xlsx
+
+# Local tooling
+.DS_Store
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,16 @@
+{
+  "project": "tallydime-token",
+  "brand": "TallyDime",
+  "ticker": "TLDIME",
+  "chainId": 56,
+  "standard": "BEP-20",
+  "githubOrg": "teamdefactopk",
+  "localRoot": "D:\\Opencode\\CC_PRJ_CRYPTO",
+  "connectedRepos": [
+    { "repo": "teamdefactopk/tallydime-token", "path": "tallydime-token", "role": "token contract and compliance documentation", "visibility": "public" },
+    { "repo": "teamdefactopk/commons", "path": "commons", "role": "shared building blocks; decimal-text money, no interest" },
+    { "repo": "teamdefactopk/Switch", "path": "Switch", "role": "payment/routing app consuming TallyDime credits" },
+    { "repo": "teamdefactopk/master-standard-kit", "path": "master-standard-kit", "role": "enforced development, security and compliance standard" },
+    { "repo": "teamdefactopk/qaasid", "path": "qaasid", "role": "design phase G0-G12; no production code before G12" }
+  ]
+}

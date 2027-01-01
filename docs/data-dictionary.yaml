@@ -1,0 +1,4 @@
+# Data Dictionary & Classification (SEC-DATA-01, DAT-11)
+# Unclassified fields default to C4 Restricted.
+version: 1
+fields: []
